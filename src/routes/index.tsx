@@ -27,7 +27,7 @@ function Typing() {
   const [text, setText] = useState("");
   const [del, setDel] = useState(false);
   useEffect(() => {
-    const word = ROLES[i];
+    const word = ROLES[i] ?? "";
     const t = setTimeout(() => {
       if (!del && text === word) return setDel(true);
       if (del && text === "") { setDel(false); return setI((i + 1) % ROLES.length); }

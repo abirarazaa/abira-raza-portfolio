@@ -25,7 +25,7 @@ const field = "w-full rounded-xl border bg-input/30 px-4 py-3 text-sm outline-no
 function Contact() {
   const send = useServerFn(submitContact);
   const startedAt = useRef(Date.now());
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "subject" | "message", string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [serverError, setServerError] = useState("");
 
@@ -84,7 +84,7 @@ function Contact() {
   );
 }
 
-function Field({ name, label, type = "text", error }: { name: string; label: string; type?: string; error?: string }) {
+function Field({ name, label, type = "text", error }: { name: string; label: string; type?: string; error?: string | undefined }) {
   return (
     <div>
       <label htmlFor={name} className="mb-1.5 block text-sm">{label}</label>
