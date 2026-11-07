@@ -1,8 +1,8 @@
 // Placeholders — replace with real links.
 export const PROFILE = {
   name: "Abira Raza",
-  email: "your.email@example.com",
-  github: "https://github.com/your-username",
+  email: "abira.raza22@gmail.com",
+  github: "https://github.com/abirarazaa",
 };
 
 export type Skill = { name: string; status: "worked" | "exploring" };
